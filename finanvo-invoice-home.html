@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finanvo Invoice — Smart Invoicing &amp; Receivables for Android</title>
+  <style>
+    :root {
+      --bg-deep: #070e1c;
+      --bg-surface: #0f1b31;
+      --bg-card: #13223c;
+      --bg-card-hover: #182b4b;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-green: #10b981;
+      --accent-green-dark: #059669;
+      --accent-blue: #3b82f6;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 14, 28, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    nav button:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    nav button.active {
+      color: #fff;
+      background: var(--accent-green);
+      font-weight: 600;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Main Content Sections */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h2 span {
+      color: var(--accent-green);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--accent-green);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 0.85rem 1.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    /* Interactive App Mockup */
+    .phone-frame {
+      background: #050a14;
+      border: 3px solid #1e293b;
+      border-radius: 34px;
+      padding: 1.15rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      max-width: 370px;
+      margin: 0 auto;
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .phone-title h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .phone-title small {
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+    }
+
+    .receivables-card {
+      background: linear-gradient(145deg, #132544, #0d1a30);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 18px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .receivables-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .receivables-amount {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0.2rem 0 0.75rem;
+    }
+
+    .aging-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 0.65rem;
+    }
+
+    .aging-current { width: 60%; background: var(--accent-green); }
+    .aging-1-30 { width: 40%; background: var(--accent-blue); }
+
+    .aging-legend {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.3rem;
+      font-size: 0.68rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 3px;
+    }
+
+    .receivables-footer {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .quick-item {
+      border-radius: 12px;
+      padding: 0.65rem 0.35rem;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    .q-inv { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+    .q-est { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+    .q-time { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .q-exp { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+
+    .scan-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .scan-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.72rem;
+    }
+
+    .scan-pill strong { display: block; font-size: 0.74rem; }
+    .scan-pill span { color: var(--text-secondary); font-size: 0.65rem; }
+
+    .overdue-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .overdue-info small {
+      display: block;
+      color: #f87171;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    .overdue-info strong {
+      font-size: 0.78rem;
+      display: block;
+    }
+
+    .overdue-info span {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-remind {
+      background: var(--accent-red);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Features Grid */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading h3 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-heading p {
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h4 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Subpages (About, Contact, Legal) */
+    .content-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2.25rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .content-card h2 {
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .content-card .subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    .content-card h3 {
+      font-size: 1.15rem;
+      color: var(--accent-green);
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .content-card p, .content-card li {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .content-card ul {
+      padding-left: 1.35rem;
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-info-box {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .contact-info-item {
+      margin-bottom: 1.15rem;
+    }
+
+    .contact-info-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-green);
+    }
+
+    .form-status {
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #050a14;
+      padding: 2rem 1.5rem;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .footer-links button:hover {
+      color: var(--accent-green);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-group {
+        justify-content: center;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav {
+        display: none;
+        width: 100%;
+      }
+      nav.open {
+        display: block;
+      }
+      .nav-container {
+        flex-wrap: wrap;
+      }
+      nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.75rem;
+      }
+      nav button {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-icon">F</div>
+        <div class="brand-text">
+          <h1>Finanvo Invoice</h1>
+          <span>Finanvo Creative Labs</span>
+        </div>
+      </div>
+
+      <button class="menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">&#9776;</button>
+
+      <nav id="mainNav">
+        <ul>
+          <li><button class="nav-btn active" data-target="home" onclick="navigateTo('home')">Home</button></li>
+          <li><button class="nav-btn" data-target="about" onclick="navigateTo('about')">About</button></li>
+          <li><button class="nav-btn" data-target="contact" onclick="navigateTo('contact')">Contact Us</button></li>
+          <li><button class="nav-btn" data-target="privacy" onclick="navigateTo('privacy')">Privacy Policy</button></li>
+          <li><button class="nav-btn" data-target="terms" onclick="navigateTo('terms')">Terms &amp; Conditions</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="page-section active">
+      <div class="hero">
+        <div>
+          <div class="badge">&#9679; Built for Android Freelancers &amp; Small Businesses</div>
+          <h2>Track Receivables &amp; Send <span>Invoices in Seconds</span></h2>
+          <p>
+            Manage your entire billing workflow from your Android phone. Monitor Accounts Receivable aging, scan business cards with OCR, log billable hours, and send instant overdue reminders.
+          </p>
+          <div class="cta-group">
+            <button class="btn-primary" onclick="alert('Redirecting to Google Play Store listing for Finanvo Invoice...')">
+              &#9654; Get it on Google Play
+            </button>
+            <button class="btn-secondary" onclick="document.getElementById('features-list').scrollIntoView({behavior: 'smooth'})">
+              Explore Features
+            </button>
+          </div>
+        </div>
+
+        <!-- App Dashboard Preview -->
+        <div class="phone-frame" aria-label="Finanvo Invoice Android App Preview">
+          <div class="phone-header">
+            <div class="phone-title">
+              <h3>Finanvo Invoice</h3>
+              <small>Finanvo Creative Labs</small>
+            </div>
+            <span style="font-size:0.75rem; color:var(--accent-green); font-weight:600;">&#9679; Live Preview</span>
+          </div>
+
+          <div class="receivables-card">
+            <div class="receivables-label">Total Receivables</div>
+            <div class="receivables-amount">$9,582.50</div>
+            <div class="aging-bar">
+              <div class="aging-current"></div>
+              <div class="aging-1-30"></div>
+            </div>
+            <div class="aging-legend">
+              <div><span class="dot" style="background:var(--accent-green)"></span>Current<br><strong>$5,700</strong></div>
+              <div><span class="dot" style="background:var(--accent-blue)"></span>1-30d<br><strong>$3,883</strong></div>
+              <div><span class="dot" style="background:var(--accent-amber)"></span>31-60d<br><strong>$0</strong></div>
+              <div><span class="dot" style="background:var(--accent-red)"></span>61d+<br><strong>$0</strong></div>
+            </div>
+            <div class="receivables-footer">
+              <div>
+                <span style="color:var(--text-secondary)">Collected (All Time)</span><br>
+                <strong>$6,425.00</strong>
+              </div>
+              <div style="text-align:right">
+                <span style="color:var(--text-secondary)">Overdue Amount</span><br>
+                <strong style="color:#f87171">$3,882.50</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-grid">
+            <div class="quick-item q-inv">+ Invoice</div>
+            <div class="quick-item q-est">+ Estimate</div>
+            <div class="quick-item q-time">Time Track</div>
+            <div class="quick-item q-exp">+ Expense</div>
+          </div>
+
+          <div class="scan-row">
+            <div class="scan-pill">
+              <strong>Scan Card (OCR)</strong>
+              <span>Auto-add client</span>
+            </div>
+            <div class="scan-pill">
+              <strong>Scan Document</strong>
+              <span>Receipts &amp; contracts</span>
+            </div>
+          </div>
+
+          <div class="overdue-box">
+            <div class="overdue-info">
+              <small>&#9888; 1 Overdue Invoice</small>
+              <strong>Starlight Retail Group</strong>
+              <span>#INV-1003 &bull; $3,882.50</span>
+            </div>
+            <button class="btn-remind" id="demoRemindBtn" onclick="triggerDemoReminder()">Send Reminder</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="features-list" class="section-heading">
+        <h3>Everything You Need to Get Paid Faster</h3>
+        <p>Designed with a distraction-free dark interface and one-tap actions for busy business owners on the move.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,0.16); color:var(--accent-green);">&#128200;</div>
+          <h4>Accounts Receivable Aging</h4>
+          <p>Visualize current balances alongside 1–30d, 31–60d, and 61d+ buckets so cash flow bottlenecks never catch you off guard.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(59,130,246,0.16); color:var(--accent-blue);">&#128196;</div>
+          <h4>Quick Invoices &amp; Estimates</h4>
+          <p>Generate branded PDF invoices and quotes in seconds, then convert approved estimates into billable invoices with a single tap.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(99,102,241,0.18); color:#818cf8;">&#128179;</div>
+          <h4>OCR Business Card Scanner</h4>
+          <p>Snap a photo of any client business card to automatically extract names, emails, phone numbers, and company details.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,0.16); color:var(--accent-green);">&#128247;</div>
+          <h4>Document &amp; Receipt Scanning</h4>
+          <p>Digitize paper receipts and signed contracts directly inside the app to keep project documentation organized.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,158,11,0.18); color:var(--accent-amber);">&#9201;</div>
+          <h4>Time &amp; Expense Tracking</h4>
+          <p>Log billable hours and project expenses on the go and attach them straight to your next client invoice.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(239,68,68,0.18); color:var(--accent-red);">&#128276;</div>
+          <h4>One-Tap Overdue Reminders</h4>
+          <p>Spot past-due accounts immediately from your dashboard and dispatch polite payment follow-ups with one tap.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="page-section">
+      <div class="content-card">
+        <h2>About Finanvo Invoice</h2>
+        <p class="subtitle">Developed by Finanvo Creative Labs for modern freelancers, consultants, and growing businesses.</p>
+
+        <p>
+          <strong>Finanvo Invoice</strong> was created to eliminate the friction of desktop accounting software. Whether you are finishing a job on-site, meeting a new client, or reviewing unpaid balances between meetings, Finanvo gives you complete visibility into your business finances right from your Android device.
+        </p>
+
+        <h3>Our Mission</h3>
+        <p>
+          We believe getting paid should be the easiest part of running your business. By combining instant invoicing, smart OCR scanning, time tracking, and real-time receivables aging in one streamlined mobile app, we help independent professionals save hours of administrative work every week.
+        </p>
+
+        <h3>Why Choose Finanvo?</h3>
+        <ul>
+          <li><strong>Mobile-First Speed:</strong> Create and send polished invoices or estimates in under 60 seconds.</li>
+          <li><strong>Actionable Cash Flow Insights:</strong> Track collected revenue and overdue balances at a glance.</li>
+          <li><strong>All-in-One Client Tools:</strong> Store client profiles, scan cards, attach receipts, and track billable time without switching apps.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact" class="page-section">
+      <div class="content-card">
+        <h2>Contact Us</h2>
+        <p class="subtitle">Have a question about Finanvo Invoice, need technical support, or want to share feedback? Reach out to our team.</p>
+
+        <div class="contact-grid">
+          <div class="contact-info-box">
+            <div class="contact-info-item">
+              <strong>Developer</strong>
+              <p>Finanvo Creative Labs</p>
+            </div>
+            <div class="contact-info-item">
+              <strong>Support Email</strong>
+              <p>support@finanvo.app</p>
+            </div>
+            <div class="contact-info-item">
+              <strong>Business Inquiries</strong>
+              <p>hello@finanvo.app</p>
+            </div>
+            <div class="contact-info-item" style="margin-bottom:0;">
+              <strong>Support Hours</strong>
+              <p>Monday – Friday, 9:00 AM – 6:00 PM</p>
+            </div>
+          </div>
+
+          <form onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" required placeholder="Alex Morgan" />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" required placeholder="alex@company.com" />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" required placeholder="How can we help you with Finanvo Invoice?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+            <div id="contactStatus" class="form-status">
+              Thank you! Your message has been received by Finanvo Creative Labs. We will reply shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY SECTION -->
+    <section id="privacy" class="page-section">
+      <div class="content-card">
+        <h2>Privacy Policy</h2>
+        <p class="subtitle">Effective Date: December 2026 &bull; Finanvo Creative Labs</p>
+
+        <p>
+          Finanvo Creative Labs (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy and is committed to protecting the business and personal data you enter into the <strong>Finanvo Invoice</strong> Android application.
+        </p>
+
+        <h3>1. Information You Provide</h3>
+        <p>
+          When you use Finanvo Invoice, you may store business profile details, client contact records, invoices, estimates, expense receipts, time logs, and scanned documents or business cards (processed via Optical Character Recognition).
+        </p>
+
+        <h3>2. Camera &amp; Storage Permissions</h3>
+        <p>
+          The app requests camera and local storage access solely to let you scan business cards, capture receipt photos, attach contracts, and export PDF invoices. Scanned images are used exclusively to provide these features.
+        </p>
+
+        <h3>3. Advertising &amp; Analytics</h3>
+        <p>
+          Free tiers of Finanvo Invoice may display banner advertisements via Google AdMob. Ad partners may collect device identifiers and diagnostic metrics in accordance with Google Play policies. We never sell your client lists or financial invoice data to third parties.
+        </p>
+
+        <h3>4. Data Security &amp; Your Choices</h3>
+        <p>
+          You retain full ownership of your invoicing and client records. You may export, modify, or delete your stored records at any time within the app or by contacting <strong>support@finanvo.app</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS SECTION -->
+    <section id="terms" class="page-section">
+      <div class="content-card">
+        <h2>Terms &amp; Conditions</h2>
+        <p class="subtitle">Last Updated: December 2026 &bull; Finanvo Creative Labs</p>
+
+        <p>
+          By downloading, installing, or using <strong>Finanvo Invoice</strong>, you agree to be bound by these Terms &amp; Conditions.
+        </p>
+
+        <h3>1. License &amp; Permitted Use</h3>
+        <p>
+          Finanvo Creative Labs grants you a personal, non-exclusive, non-transferable license to use Finanvo Invoice on compatible Android devices for lawful personal or commercial invoicing, estimating, and expense management.
+        </p>
+
+        <h3>2. User Responsibilities</h3>
+        <ul>
+          <li>You are responsible for verifying tax rates, invoice totals, client contact details, and compliance with local accounting or tax regulations.</li>
+          <li>You are responsible for maintaining regular backups of your financial records and exported documents.</li>
+        </ul>
+
+        <h3>3. Disclaimer of Warranties</h3>
+        <p>
+          Finanvo Invoice is provided &ldquo;as is&rdquo; without warranties of any kind. Finanvo Creative Labs does not provide legal, tax, or certified accounting advice.
+        </p>
+
+        <h3>4. Limitation of Liability</h3>
+        <p>
+          To the fullest extent permitted by applicable law, Finanvo Creative Labs shall not be liable for any indirect, incidental, or consequential damages, including loss of profits or data, arising from the use of the application.
+        </p>
+
+        <h3>5. Updates &amp; Contact</h3>
+        <p>
+          We may update these terms periodically to reflect app improvements or legal requirements. For questions regarding these terms, contact <strong>support@finanvo.app</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 Finanvo Creative Labs. All rights reserved.</div>
+      <div class="footer-links">
+        <button onclick="navigateTo('home')">Home</button>
+        <button onclick="navigateTo('about')">About</button>
+        <button onclick="navigateTo('contact')">Contact Us</button>
+        <button onclick="navigateTo('privacy')">Privacy Policy</button>
+        <button onclick="navigateTo('terms')">Terms &amp; Conditions</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function navigateTo(sectionId) {
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+
+      const nav = document.getElementById('mainNav');
+      if (nav.classList.contains('open')) {
+        nav.classList.remove('open');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    function triggerDemoReminder() {
+      const btn = document.getElementById('demoRemindBtn');
+      btn.textContent = 'Reminder Sent ✓';
+      btn.style.background = '#10b981';
+      setTimeout(() => {
+        btn.textContent = 'Send Reminder';
+        btn.style.background = '#ef4444';
+      }, 2200);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const status = document.getElementById('contactStatus');
+      status.style.display = 'block';
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
